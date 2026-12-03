@@ -1,5 +1,3 @@
-use serde::{Deserialize, Serialize};
-
 use super::decoder::Decoder;
 use super::environment::Environment;
 use super::machine::Machine;
@@ -158,7 +156,8 @@ impl<M: Machine> Cpu<M> {
     }
 }
 
-impl<M: Machine> Serialize for Cpu<M> {
+#[cfg(feature = "serde")]
+impl<M: Machine> serde::Serialize for Cpu<M> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -167,7 +166,8 @@ impl<M: Machine> Serialize for Cpu<M> {
     }
 }
 
-impl<'de, M: Machine> Deserialize<'de> for Cpu<M> {
+#[cfg(feature = "serde")]
+impl<'de, M: Machine> serde::Deserialize<'de> for Cpu<M> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,

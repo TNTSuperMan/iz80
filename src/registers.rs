@@ -1,7 +1,5 @@
 use std::{fmt, mem};
 
-use serde::{Deserialize, Serialize};
-
 /// 8 bit registers
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 #[repr(u8)]
@@ -44,7 +42,8 @@ pub enum Reg8 {
 const REG_COUNT8: usize = 16;
 
 /// 16 bit registers, composed from 8 bit registers
-#[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum Reg16 {
     /// 16 bit register AF
@@ -96,7 +95,8 @@ impl fmt::Display for Reg8 {
 }
 
 /// Z80 internal register values
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Registers {
     data: [u8; REG_COUNT8],
     shadow: [u8; REG_COUNT8],

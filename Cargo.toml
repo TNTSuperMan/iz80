@@ -12,6 +12,7 @@ readme = "README.md"
 [features]
 default = ["disasm"]
 disasm = []
+serde = ["dep:serde"]
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"], optional = true }

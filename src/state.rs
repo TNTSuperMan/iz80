@@ -1,12 +1,10 @@
-use serde::{Deserialize, Serialize};
-
 use super::registers::{Reg16, Registers};
 
 /// Internal state of the CPU
 ///
 /// Stores the state of the registers and additional hidden execution
 /// state of the CPU.
-#[derive(Serialize, Deserialize)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct State {
     /// Values of the Z80 registers
     pub reg: Registers,
